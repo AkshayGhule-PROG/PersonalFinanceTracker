@@ -5,116 +5,120 @@ export default function Login({ onLogin, onToggle }) {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
   const formRef = useRef(null)
   const titleRef = useRef(null)
 
   useEffect(() => {
-    // Animate form on mount
-    gsap.fromTo(formRef.current, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out' })
-    gsap.fromTo(titleRef.current, { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.6, delay: 0.2, ease: 'power2.out' })
+    if (formRef.current) {
+      gsap.fromTo(formRef.current, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out' })
+    }
+    if (titleRef.current) {
+      gsap.fromTo(titleRef.current, { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.6, delay: 0.2, ease: 'power2.out' })
+    }
   }, [])
 
   const handleSubmit = async (e) => {
     e.preventDefault()
+    setError('')
     setLoading(true)
     try {
       await onLogin(email, password)
+    } catch (err) {
+      setError(err.message || 'Login failed')
     } finally {
       setLoading(false)
     }
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 flex items-center justify-center px-4">
+    <div className="auth-container">
       {/* Background animation */}
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute -top-40 -right-40 w-80 h-80 bg-blue-500/20 rounded-full blur-3xl animate-pulse"></div>
-        <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-purple-500/20 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }}></div>
+      <div className="auth-background">
+        <div className="auth-blob blue"></div>
+        <div className="auth-blob purple"></div>
       </div>
 
-      <div ref={formRef} className="w-full max-w-md relative z-10">
-        {/* Logo/Header */}
-        <div ref={titleRef} className="text-center mb-10">
-          <div className="inline-block mb-6">
-            <div className="w-16 h-16 bg-gradient-to-br from-blue-400 to-purple-600 rounded-full flex items-center justify-center shadow-lg shadow-blue-500/50">
-              <span className="text-2xl">💰</span>
-            </div>
-          </div>
-          <h1 className="text-4xl font-bold gradient-text mb-2">FinanceFlow</h1>
-          <p className="text-slate-400">Smart Money Management Made Simple</p>
+      {/* Form */}
+      <div className="auth-form-wrapper" ref={formRef}>
+        {/* Header */}
+        <div className="auth-header" ref={titleRef}>
+          <div className="auth-icon">💰</div>
+          <h1 className="auth-title">FinanceFlow</h1>
+          <p className="auth-subtitle">Smart Money Management Made Simple</p>
         </div>
 
-        {/* Form Card */}
-        <div className="glass p-8 space-y-6">
-          <div>
-            <h2 className="text-2xl font-bold text-slate-100 mb-6">Welcome Back</h2>
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <div className="space-y-2">
-                <label className="block text-sm font-medium text-slate-300">Email Address</label>
-                <input
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="you@example.com"
-                  required
-                  disabled={loading}
-                  className="input-base focus:shadow-lg focus:shadow-blue-500/30"
-                />
-              </div>
-              <div className="space-y-2">
-                <label className="block text-sm font-medium text-slate-300">Password</label>
-                <input
-                  type="password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="••••••••"
-                  required
-                  disabled={loading}
-                  className="input-base focus:shadow-lg focus:shadow-blue-500/30"
-                />
-              </div>
-              
-              <button
-                type="submit"
+        {/* Card */}
+        <div className="auth-card">
+          <h2>Welcome Back</h2>
+
+          {error && (
+            <div className="error-message">
+              <div className="error-dot"></div>
+              <span>{error}</span>
+            </div>
+          )}
+
+          <form className="auth-form" onSubmit={handleSubmit}>
+            <div className="form-field">
+              <label className="form-label">Email Address</label>
+              <input
+                type="email"
+                className="form-input"
+                placeholder="you@example.com"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
                 disabled={loading}
-                className="btn-primary w-full flex items-center justify-center gap-2 group"
-              >
-                {loading ? (
-                  <>
-                    <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
-                    Signing in...
-                  </>
-                ) : (
-                  <>
-                    Sign In
-                    <span className="group-hover:translate-x-1 transition-transform">→</span>
-                  </>
-                )}
-              </button>
-            </form>
-          </div>
+              />
+            </div>
+
+            <div className="form-field">
+              <label className="form-label">Password</label>
+              <input
+                type="password"
+                className="form-input"
+                placeholder="••••••••"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+                disabled={loading}
+              />
+            </div>
+
+            <button
+              type="submit"
+              className="auth-button"
+              disabled={loading}
+            >
+              {loading ? (
+                <>
+                  <div className="spinner"></div>
+                  Signing in...
+                </>
+              ) : (
+                <>
+                  Sign In
+                  <span style={{ marginLeft: '4px' }}>→</span>
+                </>
+              )}
+            </button>
+          </form>
 
           {/* Divider */}
-          <div className="relative">
-            <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-slate-700"></div>
-            </div>
-            <div className="relative flex justify-center text-sm">
-              <span className="px-2 bg-slate-800/50 text-slate-500">New to FinanceFlow?</span>
-            </div>
+          <div className="auth-divider">
+            <hr className="divider-line" />
+            <div className="divider-text">New to FinanceFlow?</div>
           </div>
 
-          {/* Toggle to Signup */}
-          <button
-            onClick={onToggle}
-            className="btn-secondary w-full"
-          >
+          {/* Toggle button */}
+          <button className="auth-toggle-button" onClick={onToggle}>
             Create Account
           </button>
         </div>
 
         {/* Footer */}
-        <p className="text-center text-slate-500 text-sm mt-8">
+        <p className="auth-footer">
           By signing in, you agree to our Terms of Service
         </p>
       </div>

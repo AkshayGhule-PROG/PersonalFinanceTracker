@@ -84,18 +84,58 @@ export default function App() {
   }
 
   return (
-    <div ref={containerRef} className="w-full min-h-screen">
+    <div ref={containerRef} className="w-full" style={{ minHeight: '100vh' }}>
       {error && (
-        <div className="fixed top-0 left-0 right-0 z-50 bg-red-500/10 border-b border-red-500/20 backdrop-blur-sm">
-          <div className="max-w-4xl mx-auto px-4 py-4 flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="w-2 h-2 bg-red-500 rounded-full animate-pulse"></div>
-              <p className="text-red-400">{error}</p>
+        <div style={{
+          position: 'fixed',
+          top: 0,
+          left: 0,
+          right: 0,
+          zIndex: 9999,
+          background: 'linear-gradient(135deg, rgba(239, 68, 68, 0.15), rgba(249, 115, 22, 0.1))',
+          borderBottom: '1px solid rgba(239, 68, 68, 0.4)',
+          backdropFilter: 'blur(10px)',
+          padding: '0',
+          animation: 'slideInDown 0.3s ease-out'
+        }}>
+          <div style={{
+            maxWidth: '1200px',
+            margin: '0 auto',
+            padding: '16px 20px',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between'
+          }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+              <div style={{
+                width: '8px',
+                height: '8px',
+                background: '#ef4444',
+                borderRadius: '50%',
+                animation: 'pulse 2s ease-in-out infinite'
+              }}></div>
+              <p style={{ color: '#fca5a5', margin: 0 }}>{error}</p>
             </div>
-            <button onClick={() => setError('')} className="text-red-400 hover:text-red-300">✕</button>
+            <button
+              onClick={() => setError('')}
+              style={{
+                background: 'none',
+                border: 'none',
+                color: '#fca5a5',
+                cursor: 'pointer',
+                fontSize: '18px',
+                padding: '0',
+                transition: 'color 200ms'
+              }}
+              onMouseOver={(e) => e.target.style.color = '#f87171'}
+              onMouseOut={(e) => e.target.style.color = '#fca5a5'}
+            >
+              ✕
+            </button>
           </div>
         </div>
       )}
+      
       
       {authState === 'dashboard' && token ? (
         <Dashboard token={token} user={user} onLogout={handleLogout} />
