@@ -1,0 +1,14 @@
+node_modules/
+.env.local
+.env.*.local
+db/finance.db
+.DS_Store
+*.log
+npm-debug.log*
+yarn-error.log*
+dist/
+build/
+.vite/
+.idea/
+.vscode/
+.vs/
