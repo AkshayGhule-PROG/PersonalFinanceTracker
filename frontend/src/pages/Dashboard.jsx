@@ -22,14 +22,12 @@ export default function Dashboard({ token, user, onLogout }) {
     fetchTransactions()
     fetchStats()
     
-    // Animate dashboard on load
     if (dashboardRef.current) {
       gsap.fromTo(dashboardRef.current, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' })
     }
   }, [filters])
 
   useEffect(() => {
-    // Animate stat boxes
     statsRef.current.forEach((el, index) => {
       if (el) {
         gsap.fromTo(el, 
@@ -113,29 +111,26 @@ export default function Dashboard({ token, user, onLogout }) {
   }
 
   return (
-    <div ref={dashboardRef} className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
+    <div ref={dashboardRef} style={{ minHeight: '100vh', background: 'linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%)' }}>
       {/* Navbar */}
-      <nav className="bg-gradient-to-r from-slate-800/50 to-slate-900/50 border-b border-slate-700/50 backdrop-blur-md sticky top-0 z-40">
-        <div className="max-w-full mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-gradient-to-br from-blue-400 to-purple-600 rounded-full flex items-center justify-center">
-                <span className="text-lg">💰</span>
+      <nav style={{ background: 'linear-gradient(to right, rgba(30, 41, 59, 0.5), rgba(15, 23, 42, 0.5))', borderBottom: '1px solid rgba(71, 85, 105, 0.3)', backdropFilter: 'blur(20px)', WebkitBackdropFilter: 'blur(20px)', position: 'sticky', top: 0, zIndex: 40 }}>
+        <div style={{ maxWidth: '100%', margin: '0 auto', padding: '0 24px' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', height: '64px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+              <div style={{ width: '40px', height: '40px', background: 'linear-gradient(135deg, #3b82f6, #8b5cf6)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '18px' }}>
+                💰
               </div>
               <div>
-                <h1 className="text-xl font-bold gradient-text">FinanceFlow</h1>
-                <p className="text-xs text-slate-400">Smart Money Management</p>
+                <h1 style={{ fontSize: '18px', fontWeight: 700, background: 'linear-gradient(135deg, #60a5fa 0%, #3b82f6 50%, #a855f7 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text', margin: '0' }}>FinanceFlow</h1>
+                <p style={{ fontSize: '12px', color: 'rgba(148, 163, 184, 1)', margin: '0' }}>Smart Money Management</p>
               </div>
             </div>
-            <div className="flex items-center gap-4">
-              <div className="text-right hidden sm:block">
-                <p className="text-sm text-slate-300">{user?.email}</p>
-                <p className="text-xs text-slate-500">Account Active</p>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+              <div style={{ textAlign: 'right', display: window.innerWidth > 640 ? 'block' : 'none' }}>
+                <p style={{ fontSize: '14px', color: 'rgba(203, 213, 225, 1)', margin: '0' }}>{user?.email}</p>
+                <p style={{ fontSize: '12px', color: 'rgba(148, 163, 184, 1)', margin: '0' }}>Account Active</p>
               </div>
-              <button
-                onClick={onLogout}
-                className="px-4 py-2 bg-gradient-to-r from-red-500 to-red-600 text-white rounded-lg font-semibold hover:shadow-lg hover:shadow-red-500/50 transition-all duration-300 hover:scale-105"
-              >
+              <button onClick={onLogout} style={{ padding: '8px 16px', background: 'linear-gradient(to right, #ef4444, #dc2626)', color: 'white', border: 'none', borderRadius: '8px', fontSize: '16px', fontWeight: 600, cursor: 'pointer', transition: 'all 300ms', boxShadow: '0 10px 25px rgba(239, 68, 68, 0.3)' }} onMouseOver={(e) => { e.target.style.boxShadow = '0 15px 35px rgba(239, 68, 68, 0.5)'; e.target.style.transform = 'scale(1.05)' }} onMouseOut={(e) => { e.target.style.boxShadow = '0 10px 25px rgba(239, 68, 68, 0.3)'; e.target.style.transform = 'scale(1)' }}>
                 Logout
               </button>
             </div>
@@ -144,112 +139,82 @@ export default function Dashboard({ token, user, onLogout }) {
       </nav>
 
       {/* Success/Error Message */}
-      {message && (
-        <div className={`fixed top-20 left-1/2 transform -translate-x-1/2 z-50 px-6 py-3 rounded-lg backdrop-blur-md border ${message.includes('✓') ? 'bg-green-500/20 border-green-500/30 text-green-400' : 'bg-red-500/20 border-red-500/30 text-red-400'}`}>
-          {message}
-        </div>
-      )}
+      {message && (<div style={{ position: 'fixed', top: '80px', left: '50%', transform: 'translateX(-50%)', zIndex: 50, padding: '12px 24px', borderRadius: '8px', backdropFilter: 'blur(20px)', border: message.includes('✓') ? '1px solid rgba(34, 197, 94, 0.4)' : '1px solid rgba(239, 68, 68, 0.4)', background: message.includes('✓') ? 'rgba(34, 197, 94, 0.2)' : 'rgba(239, 68, 68, 0.2)', color: message.includes('✓') ? '#86efac' : '#fca5a5', fontWeight: 500, animation: 'slideInDown 0.3s ease-out' }}>{message}</div>)}
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '32px 16px' }}>
         {/* Stats Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-          <div ref={el => statsRef.current[0] = el} className="glass-light p-6 rounded-xl">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-slate-400 text-sm mb-2">Total Income</p>
-                <p className="text-3xl font-bold text-green-400">${stats.income?.toFixed(2) || '0.00'}</p>
-              </div>
-              <div className="w-12 h-12 rounded-lg bg-green-500/20 flex items-center justify-center text-2xl">📥</div>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '24px', marginBottom: '32px' }}>
+          <div ref={el => statsRef.current[0] = el} className="stat-box income" style={{ padding: '24px', borderRadius: '12px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+            <div>
+              <p style={{ color: 'rgba(255, 255, 255, 0.6)', fontSize: '13px', marginBottom: '8px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.5px', margin: '0 0 8px 0' }}>Total Income</p>
+              <p style={{ fontSize: '28px', fontWeight: 700, color: '#86efac', fontFamily: 'Courier New, monospace', margin: '0' }}>${(stats.income || 0).toFixed(2)}</p>
             </div>
+            <div style={{ fontSize: '32px' }}>📥</div>
           </div>
 
-          <div ref={el => statsRef.current[1] = el} className="glass-light p-6 rounded-xl">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-slate-400 text-sm mb-2">Total Expenses</p>
-                <p className="text-3xl font-bold text-red-400">${stats.expenses?.toFixed(2) || '0.00'}</p>
-              </div>
-              <div className="w-12 h-12 rounded-lg bg-red-500/20 flex items-center justify-center text-2xl">📤</div>
+          <div ref={el => statsRef.current[1] = el} className="stat-box expenses" style={{ padding: '24px', borderRadius: '12px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+            <div>
+              <p style={{ color: 'rgba(255, 255, 255, 0.6)', fontSize: '13px', marginBottom: '8px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.5px', margin: '0 0 8px 0' }}>Total Expenses</p>
+              <p style={{ fontSize: '28px', fontWeight: 700, color: '#fca5a5', fontFamily: 'Courier New, monospace', margin: '0' }}>${(stats.expenses || 0).toFixed(2)}</p>
             </div>
+            <div style={{ fontSize: '32px' }}>📤</div>
           </div>
 
-          <div ref={el => statsRef.current[2] = el} className="glass-light p-6 rounded-xl">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-slate-400 text-sm mb-2">Savings Rate</p>
-                <p className="text-3xl font-bold text-blue-400">{stats.savingsRate}%</p>
-              </div>
-              <div className="w-12 h-12 rounded-lg bg-blue-500/20 flex items-center justify-center text-2xl">📊</div>
+          <div ref={el => statsRef.current[2] = el} className="stat-box savings" style={{ padding: '24px', borderRadius: '12px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+            <div>
+              <p style={{ color: 'rgba(255, 255, 255, 0.6)', fontSize: '13px', marginBottom: '8px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.5px', margin: '0 0 8px 0' }}>Savings Rate</p>
+              <p style={{ fontSize: '28px', fontWeight: 700, color: '#60a5fa', fontFamily: 'Courier New, monospace', margin:'0' }}>{stats.savingsRate || 0}%</p>
             </div>
+            <div style={{ fontSize: '32px' }}>📊</div>
           </div>
 
-          <div ref={el => statsRef.current[3] = el} className="glass-light p-6 rounded-xl">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-slate-400 text-sm mb-2">Net Balance</p>
-                <p className="text-3xl font-bold text-purple-400">${(stats.income - stats.expenses)?.toFixed(2) || '0.00'}</p>
-              </div>
-              <div className="w-12 h-12 rounded-lg bg-purple-500/20 flex items-center justify-center text-2xl">💎</div>
+          <div ref={el => statsRef.current[3] = el} className="stat-box savings" style={{ padding: '24px', borderRadius: '12px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+            <div>
+              <p style={{ color: 'rgba(255, 255, 255, 0.6)', fontSize: '13px', marginBottom: '8px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.5px', margin: '0 0 8px 0' }}>Net Balance</p>
+              <p style={{ fontSize: '28px', fontWeight: 700, color: '#60a5fa', fontFamily: 'Courier New, monospace', margin: '0' }}>${((stats.income || 0) - (stats.expenses || 0)).toFixed(2)}</p>
             </div>
+            <div style={{ fontSize: '32px' }}>💎</div>
           </div>
         </div>
 
         {/* Main Content Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+        <div style={{ display: 'grid', gridTemplateColumns: window.innerWidth > 1024 ? '1fr 2fr' : '1fr', gap: '24px', marginBottom: '32px' }}>
           {/* Form Section */}
-          <div className="lg:col-span-1">
-            <div className="glass-light p-6 rounded-xl">
-              <h2 className="text-xl font-bold text-slate-100 mb-6 flex items-center gap-2">
-                <span className="text-2xl">➕</span> Add Transaction
-              </h2>
-              <TransactionForm onSubmit={handleAddTransaction} loading={loading} />
-            </div>
+          <div className="card" style={{ padding: '24px', borderRadius: '16px' }}>
+            <h2 style={{ fontSize: '20px', fontWeight: 700, color: 'rgba(255, 255, 255, 0.95)', marginBottom: '20px', display: 'flex', alignItems: 'center', gap: '8px', margin: '0 0 20px 0' }}>
+              <span style={{ fontSize: '24px' }}>➕</span> Add Transaction
+            </h2>
+            <TransactionForm onSubmit={handleAddTransaction} loading={loading} />
           </div>
 
           {/* Transactions & Filters */}
-          <div className="lg:col-span-2 space-y-6">
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
             {/* Filters */}
-            <div className="glass-light p-6 rounded-xl">
-              <h3 className="text-lg font-bold text-slate-100 mb-4 flex items-center gap-2">
-                <span className="text-xl">🔍</span> Filter Transactions
+            <div className="card" style={{ padding: '24px', borderRadius: '16px' }}>
+              <h3 style={{ fontSize: '18px', fontWeight: 700, color: 'rgba(255, 255, 255, 0.95)', marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '8px', margin: '0 0 16px 0' }}>
+                <span style={{ fontSize: '20px' }}>🔍</span> Filter Transactions
               </h3>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '16px' }}>
                 <div>
-                  <label className="block text-sm font-medium text-slate-300 mb-2">Start Date</label>
-                  <input
-                    type="date"
-                    value={filters.startDate}
-                    onChange={(e) => setFilters({ ...filters, startDate: e.target.value })}
-                    className="input-base"
-                  />
+                  <label style={{ display: 'block', fontSize: '14px', fontWeight: 600, color: 'rgba(203, 213, 225, 1)', marginBottom: '8px' }}>Start Date</label>
+                  <input type="date" value={filters.startDate} onChange={(e) => setFilters({ ...filters, startDate: e.target.value })} className="form-input" style={{ width: '100%' }} />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-slate-300 mb-2">End Date</label>
-                  <input
-                    type="date"
-                    value={filters.endDate}
-                    onChange={(e) => setFilters({ ...filters, endDate: e.target.value })}
-                    className="input-base"
-                  />
+                  <label style={{ display: 'block', fontSize: '14px', fontWeight: 600, color: 'rgba(203, 213, 225, 1)', marginBottom: '8px' }}>End Date</label>
+                  <input type="date" value={filters.endDate} onChange={(e) => setFilters({ ...filters, endDate: e.target.value })} className="form-input" style={{ width: '100%' }} />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-slate-300 mb-2">Category</label>
-                  <input
-                    type="text"
-                    placeholder="Search..."
-                    value={filters.category}
-                    onChange={(e) => setFilters({ ...filters, category: e.target.value })}
-                    className="input-base"
-                  />
+                  <label style={{ display: 'block', fontSize: '14px', fontWeight: 600, color: 'rgba(203, 213, 225, 1)', marginBottom: '8px' }}>Category</label>
+                  <input type="text" placeholder="Search..." value={filters.category} onChange={(e) => setFilters({ ...filters, category: e.target.value })} className="form-input" style={{ width: '100%' }} />
                 </div>
               </div>
             </div>
 
             {/* Transactions List */}
-            <div className="glass-light p-6 rounded-xl">
-              <div className="flex justify-between items-center mb-4">
-                <h3 className="text-lg font-bold text-slate-100 flex items-center gap-2">
-                  <span className="text-xl">📋</span> Transactions ({transactions.length})
+            <div className="card" style={{ padding: '24px', borderRadius: '16px' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
+                <h3 style={{ fontSize: '18px', fontWeight: 700, color: 'rgba(255, 255, 255, 0.95)', display: 'flex', alignItems: 'center', gap: '8px', margin: '0' }}>
+                  <span style={{ fontSize: '20px' }}>📋</span> Transactions ({transactions.length})
                 </h3>
                 <ExportButton transactions={transactions} token={token} />
               </div>
@@ -259,11 +224,9 @@ export default function Dashboard({ token, user, onLogout }) {
         </div>
 
         {/* Charts Section */}
-        {transactions.length > 0 && (
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <Charts stats={stats} />
-          </div>
-        )}
+        {transactions.length > 0 && (<div style={{ display: 'grid', gridTemplateColumns: window.innerWidth > 1024 ? '1fr 1fr' : '1fr', gap: '24px' }}>
+          <Charts stats={stats} />
+        </div>)}
       </div>
     </div>
   )
