@@ -55,39 +55,39 @@ export default function Charts({ stats }) {
 
   return (
     <>
-      <div className="glass-light p-6 rounded-xl">
-        <h3 className="text-lg font-bold text-slate-100 mb-4 flex items-center gap-2">
-          <span className="text-2xl">📊</span> Spending by Category
+      <div className="card" style={{ padding: '24px', borderRadius: '12px' }}>
+        <h3 style={{ fontSize: '18px', fontWeight: 700, color: 'rgba(241, 245, 249, 1)', marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '8px', margin: '0 0 16px 0' }}>
+          <span style={{ fontSize: '24px' }}>📊</span> Spending by Category
         </h3>
         {stats.byCategory && stats.byCategory.length > 0 ? (
           <Pie data={pieData} options={pieOptions} />
         ) : (
-          <div className="text-center py-12">
-            <p className="text-slate-500">No spending data available</p>
+          <div style={{ textAlign: 'center', paddingTop: '48px', paddingBottom: '48px' }}>
+            <p style={{ color: 'rgba(148, 163, 184, 1)' }}>No spending data available</p>
           </div>
         )}
       </div>
 
-      <div className="glass-light p-6 rounded-xl">
-        <h3 className="text-lg font-bold text-slate-100 mb-6 flex items-center gap-2">
-          <span className="text-2xl">💡</span> Financial Summary
+      <div className="card" style={{ padding: '24px', borderRadius: '12px' }}>
+        <h3 style={{ fontSize: '18px', fontWeight: 700, color: 'rgba(241, 245, 249, 1)', marginBottom: '24px', display: 'flex', alignItems: 'center', gap: '8px', margin: '0 0 24px 0' }}>
+          <span style={{ fontSize: '24px' }}>💡</span> Financial Summary
         </h3>
-        <div className="space-y-4">
-          <div className="flex items-center justify-between p-4 bg-slate-900/50 rounded-lg border border-green-500/30">
-            <span className="text-slate-400">Total Income</span>
-            <span className="text-2xl font-bold text-green-400">${stats.income?.toFixed(2) || '0.00'}</span>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '16px', background: 'rgba(15, 23, 42, 0.5)', borderRadius: '8px', border: '1px solid rgba(34, 197, 94, 0.3)' }}>
+            <span style={{ color: 'rgba(148, 163, 184, 1)' }}>Total Income</span>
+            <span style={{ fontSize: '20px', fontWeight: 700, color: '#86efac' }}>${stats.income?.toFixed(2) || '0.00'}</span>
           </div>
-          <div className="flex items-center justify-between p-4 bg-slate-900/50 rounded-lg border border-red-500/30">
-            <span className="text-slate-400">Total Expenses</span>
-            <span className="text-2xl font-bold text-red-400">${stats.expenses?.toFixed(2) || '0.00'}</span>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '16px', background: 'rgba(15, 23, 42, 0.5)', borderRadius: '8px', border: '1px solid rgba(239, 68, 68, 0.3)' }}>
+            <span style={{ color: 'rgba(148, 163, 184, 1)' }}>Total Expenses</span>
+            <span style={{ fontSize: '20px', fontWeight: 700, color: '#fca5a5' }}>${stats.expenses?.toFixed(2) || '0.00'}</span>
           </div>
-          <div className="flex items-center justify-between p-4 bg-slate-900/50 rounded-lg border border-purple-500/30">
-            <span className="text-slate-400">Net Amount</span>
-            <span className="text-2xl font-bold text-purple-400">${(stats.income - stats.expenses)?.toFixed(2) || '0.00'}</span>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '16px', background: 'rgba(15, 23, 42, 0.5)', borderRadius: '8px', border: '1px solid rgba(139, 92, 246, 0.3)' }}>
+            <span style={{ color: 'rgba(148, 163, 184, 1)' }}>Net Amount</span>
+            <span style={{ fontSize: '20px', fontWeight: 700, color: '#c4b5fd' }}>${(stats.income - stats.expenses)?.toFixed(2) || '0.00'}</span>
           </div>
-          <div className="flex items-center justify-between p-4 bg-gradient-to-r from-blue-500/20 to-purple-500/20 rounded-lg border border-blue-500/30">
-            <span className="text-slate-300 font-semibold">Savings Rate</span>
-            <span className="text-2xl font-bold text-blue-400">{stats.savingsRate}%</span>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '16px', background: 'linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(139, 92, 246, 0.15))', borderRadius: '8px', border: '1px solid rgba(59, 130, 246, 0.3)' }}>
+            <span style={{ color: 'rgba(203, 213, 225, 1)', fontWeight: 600 }}>Savings Rate</span>
+            <span style={{ fontSize: '20px', fontWeight: 700, color: '#60a5fa' }}>{stats.savingsRate}%</span>
           </div>
         </div>
       </div>

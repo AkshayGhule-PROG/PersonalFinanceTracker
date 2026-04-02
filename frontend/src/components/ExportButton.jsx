@@ -28,11 +28,32 @@ export default function ExportButton({ transactions, token }) {
 
   return (
     <button 
-      onClick={handleExport} 
-      className="btn-secondary flex items-center gap-2 group hover:shadow-lg transition-all duration-300"
+      onClick={handleExport}
+      style={{
+        padding: '10px 16px',
+        background: 'rgba(100, 116, 139, 0.3)',
+        color: 'rgba(255, 255, 255, 0.85)',
+        border: '1px solid rgba(100, 116, 139, 0.4)',
+        borderRadius: '8px',
+        fontSize: '15px',
+        fontWeight: 600,
+        cursor: 'pointer',
+        transition: 'all 300ms',
+        display: 'flex',
+        alignItems: 'center',
+        gap: '8px'
+      }}
+      onMouseOver={(e) => {
+        e.currentTarget.style.background = 'rgba(100, 116, 139, 0.5)'
+        e.currentTarget.style.boxShadow = '0 10px 25px rgba(59, 130, 246, 0.2)'
+      }}
+      onMouseOut={(e) => {
+        e.currentTarget.style.background = 'rgba(100, 116, 139, 0.3)'
+        e.currentTarget.style.boxShadow = 'none'
+      }}
     >
       📥 Export CSV
-      <span className="group-hover:translate-x-1 transition-transform">→</span>
+      <span>→</span>
     </button>
   )
 }

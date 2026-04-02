@@ -31,31 +31,33 @@ export default function TransactionForm({ onSubmit, loading }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
-      <div className="grid grid-cols-2 gap-4">
+    <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
         <div>
-          <label className="block text-sm font-medium text-slate-300 mb-2">Type</label>
+          <label style={{ display: 'block', fontSize: '14px', fontWeight: 600, color: 'rgba(203, 213, 225, 1)', marginBottom: '8px' }}>Type</label>
           <select
             value={type}
             onChange={(e) => {
               setType(e.target.value)
               setCategory('')
             }}
-            className="input-base"
+            className="form-input"
             disabled={loading}
+            style={{ width: '100%' }}
           >
             <option value="expense">💸 Expense</option>
             <option value="income">💰 Income</option>
           </select>
         </div>
         <div>
-          <label className="block text-sm font-medium text-slate-300 mb-2">Category</label>
+          <label style={{ display: 'block', fontSize: '14px', fontWeight: 600, color: 'rgba(203, 213, 225, 1)', marginBottom: '8px' }}>Category</label>
           <select
             value={category}
             onChange={(e) => setCategory(e.target.value)}
-            className="input-base"
+            className="form-input"
             required
             disabled={loading}
+            style={{ width: '100%' }}
           >
             <option value="">Select...</option>
             {categories.map(cat => (
@@ -65,9 +67,9 @@ export default function TransactionForm({ onSubmit, loading }) {
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-4">
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
         <div>
-          <label className="block text-sm font-medium text-slate-300 mb-2">Amount ($)</label>
+          <label style={{ display: 'block', fontSize: '14px', fontWeight: 600, color: 'rgba(203, 213, 225, 1)', marginBottom: '8px' }}>Amount ($)</label>
           <input
             type="number"
             step="0.01"
@@ -77,48 +79,56 @@ export default function TransactionForm({ onSubmit, loading }) {
             required
             disabled={loading}
             placeholder="0.00"
-            className="input-base"
+            className="form-input"
+            style={{ width: '100%' }}
           />
         </div>
         <div>
-          <label className="block text-sm font-medium text-slate-300 mb-2">Date</label>
+          <label style={{ display: 'block', fontSize: '14px', fontWeight: 600, color: 'rgba(203, 213, 225, 1)', marginBottom: '8px' }}>Date</label>
           <input
             type="date"
             value={date}
             onChange={(e) => setDate(e.target.value)}
             required
             disabled={loading}
-            className="input-base"
+            className="form-input"
+            style={{ width: '100%' }}
           />
         </div>
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-slate-300 mb-2">Description</label>
+        <label style={{ display: 'block', fontSize: '14px', fontWeight: 600, color: 'rgba(203, 213, 225, 1)', marginBottom: '8px' }}>Description</label>
         <input
           type="text"
           value={description}
           onChange={(e) => setDescription(e.target.value)}
           disabled={loading}
           placeholder="Add notes..."
-          className="input-base"
+          className="form-input"
+          style={{ width: '100%' }}
         />
       </div>
 
       <button 
-        type="submit" 
-        className="btn-primary w-full flex items-center justify-center gap-2 group"
+        type="submit"
+        className="auth-button"
         disabled={loading || !category || !amount}
+        style={{
+          marginTop: '12px',
+          opacity: (loading || !category || !amount) ? 0.7 : 1,
+          cursor: (loading || !category || !amount) ? 'not-allowed' : 'pointer'
+        }}
       >
         {loading ? (
           <>
-            <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
+            <div className="spinner" style={{ width: '14px', height: '14px' }}></div>
             Adding...
           </>
         ) : (
           <>
             Add Transaction
-            <span className="group-hover:translate-x-1 transition-transform">→</span>
+            <span style={{ marginLeft: '4px' }}>→</span>
           </>
         )}
       </button>
