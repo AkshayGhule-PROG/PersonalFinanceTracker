@@ -145,7 +145,7 @@ export default function Dashboard({ token, user, onLogout }) {
 
       {/* Success/Error Message */}
       {message && (
-        <div className={`fixed top-20 left-1/2 transform -translate-x-1/2 z-50 px-6 py-3 rounded-lg backdrop-blur-md border ${message.includes('✓') ? 'bg-green-500/20 border-green-500/30 text-green-400' : 'bg-red-500/20 border-red-500/30 text-red-400'} animate-slide-up`}>
+        <div className={`fixed top-20 left-1/2 transform -translate-x-1/2 z-50 px-6 py-3 rounded-lg backdrop-blur-md border ${message.includes('✓') ? 'bg-green-500/20 border-green-500/30 text-green-400' : 'bg-red-500/20 border-red-500/30 text-red-400'}`}>
           {message}
         </div>
       )}
@@ -153,7 +153,7 @@ export default function Dashboard({ token, user, onLogout }) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Stats Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-          <div ref={el => statsRef.current[0] = el} className="glass-light p-6 rounded-xl card-hover">
+          <div ref={el => statsRef.current[0] = el} className="glass-light p-6 rounded-xl">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-slate-400 text-sm mb-2">Total Income</p>
@@ -163,7 +163,7 @@ export default function Dashboard({ token, user, onLogout }) {
             </div>
           </div>
 
-          <div ref={el => statsRef.current[1] = el} className="glass-light p-6 rounded-xl card-hover">
+          <div ref={el => statsRef.current[1] = el} className="glass-light p-6 rounded-xl">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-slate-400 text-sm mb-2">Total Expenses</p>
@@ -173,7 +173,7 @@ export default function Dashboard({ token, user, onLogout }) {
             </div>
           </div>
 
-          <div ref={el => statsRef.current[2] = el} className="glass-light p-6 rounded-xl card-hover">
+          <div ref={el => statsRef.current[2] = el} className="glass-light p-6 rounded-xl">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-slate-400 text-sm mb-2">Savings Rate</p>
@@ -183,7 +183,7 @@ export default function Dashboard({ token, user, onLogout }) {
             </div>
           </div>
 
-          <div ref={el => statsRef.current[3] = el} className="glass-light p-6 rounded-xl card-hover">
+          <div ref={el => statsRef.current[3] = el} className="glass-light p-6 rounded-xl">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-slate-400 text-sm mb-2">Net Balance</p>
@@ -261,122 +261,6 @@ export default function Dashboard({ token, user, onLogout }) {
         {/* Charts Section */}
         {transactions.length > 0 && (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <Charts stats={stats} />
-          </div>
-        )}
-      </div>
-    </div>
-  )
-}
-
-  const handleAddTransaction = async (transaction) => {
-    setLoading(true)
-    try {
-      await axios.post(`${API_BASE}/transactions`, transaction, { headers })
-      setMessage('Transaction added successfully')
-      setTimeout(() => setMessage(''), 3000)
-      await fetchTransactions()
-      await fetchStats()
-    } catch (err) {
-      setMessage(err.response?.data?.error || 'Failed to add transaction')
-    } finally {
-      setLoading(false)
-    }
-  }
-
-  const handleDeleteTransaction = async (id) => {
-    if (!confirm('Delete this transaction?')) return
-
-    try {
-      await axios.delete(`${API_BASE}/transactions/${id}`, { headers })
-      setMessage('Transaction deleted')
-      setTimeout(() => setMessage(''), 3000)
-      await fetchTransactions()
-      await fetchStats()
-    } catch (err) {
-      setMessage('Failed to delete transaction')
-    }
-  }
-
-  return (
-    <div>
-      <div className="navbar">
-        <h1>💰 Personal Finance Tracker</h1>
-        <div>
-          <span style={{ marginRight: '20px' }}>Welcome, {user?.email}</span>
-          <button onClick={onLogout}>Logout</button>
-        </div>
-      </div>
-
-      <div className="container">
-        {message && <div className={message.includes('Failed') ? 'error' : 'success'}>{message}</div>}
-
-        <div className="dashboard">
-          <div className="card">
-            <h2>Add Transaction</h2>
-            <TransactionForm onSubmit={handleAddTransaction} loading={loading} />
-          </div>
-
-          <div className="card">
-            <div className="stats-grid">
-              <div className="stat-box income">
-                <div className="stat-label">Total Income</div>
-                <div className="stat-value">${stats.income?.toFixed(2) || '0.00'}</div>
-              </div>
-              <div className="stat-box expenses">
-                <div className="stat-label">Total Expenses</div>
-                <div className="stat-value">${stats.expenses?.toFixed(2) || '0.00'}</div>
-              </div>
-              <div className="stat-box savings">
-                <div className="stat-label">Savings Rate</div>
-                <div className="stat-value">{stats.savingsRate}%</div>
-              </div>
-              <div style={{ gridColumn: '1 / -1', textAlign: 'center', padding: '20px', background: '#ecf0f1', borderRadius: '4px' }}>
-                <strong>Net: ${(stats.income - stats.expenses)?.toFixed(2) || '0.00'}</strong>
-              </div>
-            </div>
-            <ExportButton transactions={transactions} token={token} />
-          </div>
-
-          <div className="card">
-            <h2>Filter Transactions</h2>
-            <div className="form-row">
-              <div className="form-group">
-                <label>Start Date</label>
-                <input
-                  type="date"
-                  value={filters.startDate}
-                  onChange={(e) => setFilters({ ...filters, startDate: e.target.value })}
-                />
-              </div>
-              <div className="form-group">
-                <label>End Date</label>
-                <input
-                  type="date"
-                  value={filters.endDate}
-                  onChange={(e) => setFilters({ ...filters, endDate: e.target.value })}
-                />
-              </div>
-            </div>
-            <div className="form-group">
-              <label>Category</label>
-              <input
-                type="text"
-                placeholder="Leave empty for all"
-                value={filters.category}
-                onChange={(e) => setFilters({ ...filters, category: e.target.value })}
-              />
-            </div>
-          </div>
-
-          <div className="card">
-            <h2>Transactions ({transactions.length})</h2>
-            <TransactionList transactions={transactions} onDelete={handleDeleteTransaction} />
-          </div>
-        </div>
-
-        {transactions.length > 0 && (
-          <div className="charts-container">
             <Charts stats={stats} />
           </div>
         )}
